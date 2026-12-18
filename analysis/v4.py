@@ -5,7 +5,8 @@ Two changes from v3, both passing on both seed sets:
     replaced by sp_cum_rel and sp_last4_rel = log1p(streams) - log1p(the year's max) (analysis/scale_test.py, "B").
   - Reddit weight 0.5 instead of 1.0 (still off below 50 ballots).
 LOYO 2015-2025 on the final model: 9/11 winners, 10/11 winners in the predicted top 3, typical probability on the
-actual winner 24-26% (v3: 8/11, 8/11, 13-15%).
+actual winner 24-26% (v3: 8/11, 8/11, 13-15%). After screenshot ballots were added (18 Dec: 2025 went from 77 to
+133 ballots) the same rule still picks v4: 8/11 winners (2025's winner now 2nd), 10/11 in the top 3, 22-23%.
 
 LOYO scores are the mean of the two 5-seed winner-test runs (seeds 1,2,3,4,7 and 11-15 = v2's 10 seeds).
   python analysis/v4.py loyo   # calibration from those scores -> config/model_v4_*.json, reports/v4_calibration.txt

@@ -64,11 +64,21 @@ def year_votes(y, cands, cal):
         if len(t.replace(" ", "")) < 3:
             continue
         a = norm(SPLIT.split(str(r.artist))[0]).removeprefix("the ")
-        pats.append((r.song_id, re.compile(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])"), is_dup or len(t.replace(" ", "")) < COMMON, a))
+        pats.append((r.song_id, re.compile(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])"), is_dup or len(t.replace(" ", "")) < COMMON, a, t))
+    # a title inside a longer candidate title ("brand new" in "brand new chanel") needs its own artist named when the
+    # longer title is also present
+    inside = {t: [u for *_, u in pats if u != t and re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", u)] for *_, t in pats}
     ballots = {}
     for c in com.sort_values("ts").itertuples():
         text = norm(c.body)
-        hit = {sid for sid, p, need_artist, a in pats if p.search(text) and (not need_artist or (a and a in text))}
+        hit = set()
+        for sid, p, need_artist, a, t in pats:
+            if not p.search(text):
+                continue
+            if need_artist or any(u in text for u in inside[t]):
+                if not (a and a in text):
+                    continue
+            hit.add(sid)
         if len(hit) >= MIN_SONGS:
             ballots[c.author] = hit  # latest ballot wins
     counts = pd.Series([s for h in ballots.values() for s in h]).value_counts()
