@@ -1,0 +1,11 @@
+Spotify actual scale + momentum vs v2 (11-year LOYO at close). Baseline seed set 1: top10 5.18, 5 winners, log-rank 3.602.
+variant seeds top10 winners logrank  yrs worse/better on top10
+A       1     4.91  5       3.609    3/0
+B       1     5.18  6       3.609    1/1
+C       1     5.36  6       3.560    1/3
+v2      2     5.27  6       3.592    -
+B       2     5.27  7       3.614    1/1
+C       2     5.27  5       3.556    1/1
+Verdict: no variant passes (needs +0.2 top-10 on both seed sets). C (scale + momentum) improves log-rank on both
+seed sets but top-10 only on one (+0.18, then 0). B picks one more winner on both sets but log-rank is worse.
+Keep v2 features.
