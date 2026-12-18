@@ -62,16 +62,25 @@ def main(mode: str) -> None:
         votes = year_votes(y, live[["song_id", "title", "artist"]], cal_dates)
         if votes is None:
             votes = live[["countdown_year", "song_id"]].assign(rd_votes=0, rd_ballots=0)
-        live = blend(live, votes)
-        if live.rd_ballots.max() < MIN_BALLOTS:  # Reddit term off: the scores are v2's, so use v2's calibration
+        today = blend(live.drop(columns="score_7d"), votes)
+        if today.rd_ballots.max() < MIN_BALLOTS:  # Reddit term off: the scores are v2's, so use v2's calibration
             cal = json.loads(v2.CAL.read_text())
-        out = v2.add_probs(live, cal, np.random.default_rng(1)).sort_values("score", ascending=False)
-        out["pred_rank"] = range(1, len(out) + 1)
+        rng = np.random.default_rng(1)
+        out = v2.add_probs(today, cal, rng)
         out["v2_rank"] = out.score_v2.rank(ascending=False, method="first").astype(int)
-        cols = ["pred_rank", "v2_rank", "title", "artist", "p_win", "fair_odds_win", "p_top5", "p_top10", "fair_odds_top10",
-                "rd_votes", "rd_ballots", "is_aus2", "tj_cum", "sp_cum", "sp_best_rank"]
+        # headline: the same blend on each song's mean v2 score over the last 7 daily snapshots (steadier; see v2.live_scores)
+        sm = v2.add_probs(blend(live[["countdown_year", "song_id", "score_7d"]].rename(columns={"score_7d": "score"}), votes), cal, rng)
+        out = out.merge(sm[["song_id", "score", "p_win", "p_top10"]].rename(columns={"score": "score_7d", "p_win": "p_win_7d", "p_top10": "p_top10_7d"}),
+                        on="song_id")
+        out["pred_rank"] = out.score.rank(ascending=False, method="first").astype(int)
+        out = out.sort_values("score_7d", ascending=False)
+        out["rank_7d"] = range(1, len(out) + 1)
+        out["fair_odds_win_7d"] = (1 / out.p_win_7d).round(1)
+        cols = ["rank_7d", "title", "artist", "p_win_7d", "fair_odds_win_7d", "p_top10_7d", "pred_rank", "v2_rank", "p_win", "fair_odds_win",
+                "p_top5", "p_top10", "fair_odds_top10", "rd_votes", "rd_ballots", "is_aus2", "tj_cum", "sp_cum", "sp_best_rank"]
         out.head(100)[cols].to_csv(ROOT / f"reports/live_{stamp}_v3.csv", index=False)
-        print(f"Reddit ballots so far: {int(out.rd_ballots.max())} (Reddit term {'on' if out.rd_ballots.max() >= MIN_BALLOTS else 'off'})")
+        print(f"Reddit ballots so far: {int(out.rd_ballots.max())} (Reddit term {'on' if out.rd_ballots.max() >= MIN_BALLOTS else 'off'});"
+              f" headline averaged over {int(live.smooth_days.iloc[0])} daily snapshots")
         print(out.head(25)[cols].round(3).to_string(index=False))
 
 

@@ -118,18 +118,42 @@ def calibration_report(p: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def live_scores(f: pd.DataFrame):
-    """Score the latest live feature snapshot with v2 trained on all training years. Returns (frame, date stamp)."""
+def _live_frame(path, aus):
     from h100.rule import add_derived
-    path = sorted((ROOT / "data/live").glob("features_*.parquet"))[-1]
     live = add_derived(pd.read_parquet(path))
+    live["is_aus"] = live.song_id.map(aus).fillna(False).astype(float)
+    return prepare(live)
+
+
+def live_scores(f: pd.DataFrame, smooth_days: int = 7):
+    """Score the latest live feature snapshot with v2 trained on all training years. Returns (frame, date stamp).
+
+    Also scores the previous daily snapshots (up to `smooth_days` in all) with the same models and adds
+    score_7d = each song's mean score over them (days a song is missing are skipped). Some features (p_tj_fade above
+    all) move a lot on a couple of plays, which flipped the live #1 day to day (reports/live_stability.txt); the
+    averaged score is the steadier read. The backtests used single-day scores at close, so it is a reporting aid,
+    not a model change."""
+    import xgboost as xgb
+    from h100.model import PARAMS, relevance
+    paths = sorted((ROOT / "data/live").glob("features_*.parquet"))[-smooth_days:]
     plays = pd.read_parquet(ROOT / "data/derived/plays.parquet", columns=["recording_id", "song_id"])
     top = plays.groupby(["song_id", "recording_id"]).size().reset_index(name="n").sort_values("n").drop_duplicates("song_id", keep="last")
     meta = pd.read_parquet(ROOT / "data/derived/recording_meta.parquet")
-    live["is_aus"] = live.song_id.map(top.merge(meta, on="recording_id").set_index("song_id")["aus_any"]).fillna(False).astype(float)
-    live = prepare(live)
-    live["score"] = pw(SEEDS)(f, live, FEATURES)
-    return live, path.stem.replace("features_", "")
+    aus = top.merge(meta, on="recording_id").set_index("song_id")["aus_any"]
+    tr = f.sort_values("countdown_year"); groups = tr.groupby("countdown_year").size().to_numpy()
+    models = [xgb.XGBRanker(**{**PARAMS, "objective": "rank:pairwise"}, random_state=s).fit(tr[FEATURES], relevance(tr["rank"]), group=groups)
+              for s in SEEDS]  # same fit as pw(SEEDS), trained once and reused for every day
+
+    def score(live):
+        return np.mean([(lambda p: (p - p.mean()) / (p.std() + 1e-9))(m.predict(live[FEATURES])) for m in models], axis=0)
+    days = []
+    for p in paths:
+        g = _live_frame(p, aus); g["score"] = score(g); days.append(g)
+    live = days[-1]
+    mean = pd.concat([d[["song_id", "score"]] for d in days]).groupby("song_id").score.mean()
+    live["score_7d"] = live.song_id.map(mean)
+    live["smooth_days"] = len(days)
+    return live, paths[-1].stem.replace("features_", "")
 
 
 def main(mode: str) -> None:
