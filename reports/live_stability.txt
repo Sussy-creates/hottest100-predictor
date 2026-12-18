@@ -1,0 +1,11 @@
+ date                                base  base_gap                              seeds2  seeds2_gap                            no_fade  no_fade_gap
+12-08    the cure 28% / Nicole Kidman 23%     0.028      the cure 32% / stupid song 20%       0.076     stupid song 56% / the cure 13%        0.228
+12-09    the cure 30% / Nicole Kidman 22%     0.052      the cure 35% / stupid song 21%       0.078     stupid song 57% / the cure 12%        0.239
+12-10      the cure 35% / stupid song 19%     0.095      the cure 39% / stupid song 19%       0.112 stupid song 55% / expectations 12%        0.239
+12-11    Nicole Kidman 26% / the cure 25%     0.005    the cure 30% / Nicole Kidman 20%       0.065 stupid song 52% / expectations 12%        0.222
+12-12    Nicole Kidman 27% / the cure 23%     0.025    the cure 28% / Nicole Kidman 21%       0.045 stupid song 53% / expectations 11%        0.242
+12-13    Nicole Kidman 26% / the cure 23%     0.017    the cure 28% / Nicole Kidman 19%       0.056 stupid song 52% / expectations 12%        0.231
+12-14      stupid song 64% / the cure 10%     0.293      stupid song 60% / the cure 13%       0.231  stupid song 61% / expectations 9%        0.293
+12-16  stupid song 80% / Nicole Kidman 6%     0.397  stupid song 77% / Nicole Kidman 6%       0.385 stupid song 70% / Nicole Kidman 6%        0.379
+12-17  stupid song 78% / Nicole Kidman 8%     0.358  stupid song 76% / Nicole Kidman 7%       0.360 stupid song 69% / Nicole Kidman 7%        0.353
+12-18 stupid song 71% / Nicole Kidman 12%     0.268 stupid song 66% / Nicole Kidman 13%       0.251 stupid song 71% / Nicole Kidman 7%        0.357
