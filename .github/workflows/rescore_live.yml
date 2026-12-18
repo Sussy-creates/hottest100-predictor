@@ -40,6 +40,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 40
         run: python scripts/fetch_reddit.py 2026
+      - name: Read 2026 Reddit vote screenshots (OCR)
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr && pip install --quiet pillow
+          python scripts/ocr_reddit_images.py 2026
       - name: Rebuild songs, live features, score
         run: |
           python scripts/build_songs.py

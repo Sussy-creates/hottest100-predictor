@@ -3,7 +3,8 @@
 A comment counts as a ballot when it names at least MIN_SONGS candidate songs; each user counts once (latest
 ballot before close). A song is named when its title appears as a whole phrase, and for short or common titles
 the lead artist also appears in the comment. Writes data/derived/reddit_votes.parquet
-(countdown_year, song_id, rd_votes, rd_ballots).
+(countdown_year, song_id, rd_votes, rd_ballots). Screenshot ballots count too, from their OCR text
+(scripts/ocr_reddit_images.py, add_ocr below).
 """
 import json, re, sys
 from pathlib import Path
@@ -29,6 +30,23 @@ def close_ts(cal, y):
     return t.tz_localize("Australia/Sydney").tz_convert("UTC")
 
 
+def add_ocr(com, y):
+    """Screenshot ballots (scripts/ocr_reddit_images.py): OCR text is appended to its comment; an image post becomes
+    a comment by the poster at the post's time."""
+    path = ROOT / "data/raw/reddit" / f"{y}_images_ocr.jsonl"
+    if not path.exists():
+        return com
+    o = pd.read_json(path, lines=True)
+    if o.empty:
+        return com
+    t = o.groupby(["source", "id"]).agg(text=("text", "\n".join), author=("author", "first"), created_utc=("created_utc", "first")).reset_index()
+    ct = t[t.source == "comment"].set_index("id").text
+    com = com.copy()
+    com["body"] = com.body.fillna("") + "\n" + com.id.map(ct).fillna("")
+    posts = t[t.source == "post"].rename(columns={"text": "body"})[["id", "author", "created_utc", "body"]]
+    return pd.concat([com, posts.assign(post_id=posts.id)], ignore_index=True)
+
+
 def year_votes(y, cands, cal):
     path = ROOT / "data/raw/reddit" / f"{y}_comments.jsonl"
     if not path.exists():
@@ -36,6 +54,7 @@ def year_votes(y, cands, cal):
     com = pd.read_json(path, lines=True)
     if com.empty:
         return None
+    com = add_ocr(com, y)
     com["ts"] = pd.to_datetime(com.created_utc, unit="s", utc=True)
     com = com[(com.ts < close_ts(cal, y)) & com.body.notna() & ~com.author.isin(["[deleted]", "AutoModerator"])]
     pats = []

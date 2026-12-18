@@ -88,7 +88,11 @@ def main(years):
         keep = [p for p in posts if int(p.get("num_comments") or 0) >= 15]
         with open(out / f"{y}_posts.jsonl", "w") as fh:
             for p in posts:
-                fh.write(json.dumps({k: p.get(k) for k in ("id", "subreddit", "title", "selftext", "num_comments", "created_utc", "score", "author")}) + "\n")
+                row = {k: p.get(k) for k in ("id", "subreddit", "title", "selftext", "num_comments", "created_utc", "score", "author", "url")}
+                # image posts (screenshots of votes): gallery image URLs, for scripts/ocr_reddit_images.py
+                row["images"] = [f"https://i.redd.it/{k}.{(m.get('m') or 'image/jpg').split('/')[-1]}"
+                                 for k, m in (p.get("media_metadata") or {}).items() if isinstance(m, dict) and m.get("e") == "Image"]
+                fh.write(json.dumps(row) + "\n")
         n = 0
         with open(out / f"{y}_comments.jsonl", "w") as fh:
             for p in keep:
