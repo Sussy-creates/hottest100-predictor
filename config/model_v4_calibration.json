@@ -1,0 +1,44 @@
+{
+ "tau_win": 0.095,
+ "eps_win": 0.1,
+ "winner_loglik": -13.68108497722554,
+ "tau_top5": 0.6508,
+ "eps_top5": 0.0,
+ "tau_top10": 0.6508,
+ "eps_top10": 0.0,
+ "rank_logit_top5": [
+  2.094020263521922,
+  -1.8094394482056535
+ ],
+ "rank_logit_top10": [
+  3.861483754468826,
+  -2.025775857945853
+ ],
+ "W": 0.5,
+ "features": [
+  "p_sp_best_rank",
+  "p_sp_weeks",
+  "p_tj_peak7",
+  "p_tj_cum",
+  "p_tj_last28",
+  "p_tj_since_liftoff",
+  "p_tj_fade",
+  "p_tj_artist_plays",
+  "artist_many",
+  "lav_rel",
+  "sp_charted",
+  "is_lav",
+  "is_aus2",
+  "sp_cum_rel",
+  "sp_last4_rel"
+ ],
+ "loyo": {
+  "top10": 6.27,
+  "top5": 2.45,
+  "top50": 30.1,
+  "winners": 9,
+  "winner_top3": 10,
+  "med_winner": 1.0,
+  "logrank": 2.949
+ }
+}

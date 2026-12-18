@@ -1,6 +1,6 @@
 name: rescore-live
 
-# Daily during voting (1 Dec 2026 - 15 Jan 2027): refresh Spotify AU, rebuild songs and live features, score 2026 with model v3 (v2 + Reddit ballots).
+# Daily during voting (1 Dec 2026 - 15 Jan 2027): refresh Spotify AU, rebuild songs and live features, score 2026 with model v4 (analysis/v4.py).
 on:
   schedule:
     - cron: "23 19 * * *"   # daily 19:23 UTC = early morning in Sydney (voting open 1 Dec 2026 - 15 Jan 2027)
@@ -44,12 +44,12 @@ jobs:
         run: |
           python scripts/build_songs.py
           python scripts/build_features.py live
-          python analysis/v3.py live
+          python analysis/v4.py live
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/spotify_au/gonzalopezgil* data/live reports/live_*_v3.csv $(ls data/raw/reddit/2026_* 2>/dev/null)
+          git add data/raw/spotify_au/gonzalopezgil* data/live reports/live_*_v4.csv $(ls data/raw/reddit/2026_* 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "live: rescore $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; sleep 15; done

@@ -118,14 +118,16 @@ def calibration_report(p: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def _live_frame(path, aus):
+def _live_frame(path, aus, transform=None):
     from h100.rule import add_derived
     live = add_derived(pd.read_parquet(path))
+    if transform is not None:
+        live = transform(live)
     live["is_aus"] = live.song_id.map(aus).fillna(False).astype(float)
     return prepare(live)
 
 
-def live_scores(f: pd.DataFrame, smooth_days: int = 7):
+def live_scores(f: pd.DataFrame, smooth_days: int = 7, features=None, transform=None):
     """Score the latest live feature snapshot with v2 trained on all training years. Returns (frame, date stamp).
 
     Also scores the previous daily snapshots (up to `smooth_days` in all) with the same models and adds
@@ -135,20 +137,21 @@ def live_scores(f: pd.DataFrame, smooth_days: int = 7):
     not a model change."""
     import xgboost as xgb
     from h100.model import PARAMS, relevance
+    features = features or FEATURES
     paths = sorted((ROOT / "data/live").glob("features_*.parquet"))[-smooth_days:]
     plays = pd.read_parquet(ROOT / "data/derived/plays.parquet", columns=["recording_id", "song_id"])
     top = plays.groupby(["song_id", "recording_id"]).size().reset_index(name="n").sort_values("n").drop_duplicates("song_id", keep="last")
     meta = pd.read_parquet(ROOT / "data/derived/recording_meta.parquet")
     aus = top.merge(meta, on="recording_id").set_index("song_id")["aus_any"]
     tr = f.sort_values("countdown_year"); groups = tr.groupby("countdown_year").size().to_numpy()
-    models = [xgb.XGBRanker(**{**PARAMS, "objective": "rank:pairwise"}, random_state=s).fit(tr[FEATURES], relevance(tr["rank"]), group=groups)
+    models = [xgb.XGBRanker(**{**PARAMS, "objective": "rank:pairwise"}, random_state=s).fit(tr[features], relevance(tr["rank"]), group=groups)
               for s in SEEDS]  # same fit as pw(SEEDS), trained once and reused for every day
 
     def score(live):
-        return np.mean([(lambda p: (p - p.mean()) / (p.std() + 1e-9))(m.predict(live[FEATURES])) for m in models], axis=0)
+        return np.mean([(lambda p: (p - p.mean()) / (p.std() + 1e-9))(m.predict(live[features])) for m in models], axis=0)
     days = []
     for p in paths:
-        g = _live_frame(p, aus); g["score"] = score(g); days.append(g)
+        g = _live_frame(p, aus, transform); g["score"] = score(g); days.append(g)
     live = days[-1]
     mean = pd.concat([d[["song_id", "score"]] for d in days]).groupby("song_id").score.mean()
     live["score_7d"] = live.song_id.map(mean)

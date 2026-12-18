@@ -23,7 +23,7 @@ MIN_BALLOTS = 50  # below this the ballot counts are too sparse to z-score (2015
 CAL = ROOT / "config/model_v3_calibration.json"
 
 
-def blend(p: pd.DataFrame, votes: pd.DataFrame) -> pd.DataFrame:
+def blend(p: pd.DataFrame, votes: pd.DataFrame, w_reddit: float | None = None) -> pd.DataFrame:
     p = p.drop(columns=[c for c in ("rd_votes", "rd_ballots") if c in p]).merge(
         votes[["countdown_year", "song_id", "rd_votes", "rd_ballots"]], on=["countdown_year", "song_id"], how="left")
     p["rd_votes"] = p.rd_votes.fillna(0)
@@ -31,7 +31,7 @@ def blend(p: pd.DataFrame, votes: pd.DataFrame) -> pd.DataFrame:
     out = []
     for _, g in p.groupby("countdown_year"):
         x = np.log1p(g.rd_votes)
-        w = W if g.rd_ballots.iloc[0] >= MIN_BALLOTS else 0.0
+        w = (W if w_reddit is None else w_reddit) if g.rd_ballots.iloc[0] >= MIN_BALLOTS else 0.0
         g = g.assign(score_v2=g.score, score=g.score + w * (x - x.mean()) / (x.std() + 1e-9) if x.std() > 0 else g.score)
         g["pred_rank"] = g.score.rank(ascending=False, method="first")
         out.append(g)
