@@ -1,0 +1,4 @@
+Fade test (stopped after seed set 1: already fails the decision rule)
+{'top10': np.float64(5.18), 'top5': np.float64(1.82), 'top50': np.float64(27.0), 'winners': 5, 'winner_top3': 8, 'med_winner': 2.0, 'logrank': np.float64(3.602), 'name': 'v2', 'seeds': '(1, 2, 3, 4, 7)', 'per_year_top10': '9 8 5 4 5 3 6 3 5 4 5', 'per_year_winner': '1 1 1 5 2 1 768 1 2 6 3'}
+{'top10': np.float64(5.09), 'top5': np.float64(1.73), 'top50': np.float64(27.0), 'winners': 3, 'winner_top3': 7, 'med_winner': 2.0, 'logrank': np.float64(3.639), 'name': 'v2 - fade', 'seeds': '(1, 2, 3, 4, 7)', 'per_year_top10': '8 7 5 4 5 3 5 4 6 4 5', 'per_year_winner': '3 1 1 6 6 2 687 1 2 4 2'}
+Verdict: dropping p_tj_fade loses 0.09 top-10 hits, 2 winners and log-rank. Keep it; fix its live noise instead (smoothing).
