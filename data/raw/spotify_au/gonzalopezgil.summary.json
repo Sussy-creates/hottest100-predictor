@@ -1,6 +1,6 @@
 {
   "source_file": "charts_songs_daily.csv",
-  "rows_scanned": 45696516,
+  "rows_scanned": 45780950,
   "columns": [
     "date",
     "country",
@@ -25,171 +25,171 @@
   "date_col": "date",
   "sample_rows": [
     {
-      "date": "2017-01-01",
-      "country": "ar",
+      "date": "2019-06-04",
+      "country": "ae",
       "rank": "1",
-      "uri": "spotify:track:6mICuAdrwEjh6Y6lroV2Kg",
-      "artist_names": "Shakira|Maluma",
-      "track_name": "Chantaje (feat. Maluma)",
-      "label": "Sony Music Latin",
+      "uri": "spotify:track:6u7jPi22kF8CTQ3rb9DHE7",
+      "artist_names": "Lil Nas X|Billy Ray Cyrus",
+      "track_name": "Old Town Road (feat. Billy Ray Cyrus) - Remix",
+      "label": "Columbia",
       "peak_rank": "1",
       "previous_rank": "-1",
       "days_on_chart": "1",
-      "streams": "253019",
+      "streams": "4230",
       "consecutive_days": "1",
       "entry_status": "NEW_ENTRY",
-      "peak_date": "2017-01-01",
+      "peak_date": "2019-06-04",
       "entry_rank": "1",
-      "entry_date": "2017-01-01",
-      "release_date": "2017-05-26",
-      "artist_uris": "spotify:artist:0EmeFodog0BfCgMzAIvKQp|spotify:artist:1r4hJ1h58CWwUQe3MxPuau"
+      "entry_date": "2019-06-04",
+      "release_date": "2019-06-21",
+      "artist_uris": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq|spotify:artist:60rpJ9SgigSd16DOAG7GSa"
     },
     {
-      "date": "2017-01-01",
-      "country": "ar",
+      "date": "2019-06-04",
+      "country": "ae",
       "rank": "2",
-      "uri": "spotify:track:7DM4BPaS7uofFul3ywMe46",
-      "artist_names": "Ricky Martin|Maluma",
-      "track_name": "Vente Pa' Ca (feat. Maluma)",
-      "label": "Sony Music Latin",
+      "uri": "spotify:track:3HVWdVOQ0ZA45FuZGSfvns",
+      "artist_names": "Ed Sheeran & Justin Bieber|Justin Bieber",
+      "track_name": "I Don't Care (with Justin Bieber)",
+      "label": "Atlantic Records UK",
       "peak_rank": "2",
       "previous_rank": "-1",
       "days_on_chart": "1",
-      "streams": "223988",
+      "streams": "3806",
       "consecutive_days": "1",
       "entry_status": "NEW_ENTRY",
-      "peak_date": "2017-01-01",
+      "peak_date": "2019-06-04",
       "entry_rank": "2",
-      "entry_date": "2017-01-01",
-      "release_date": "2016-09-22",
-      "artist_uris": "spotify:artist:7slfeZO9LsJbWgpkIoXBUJ|spotify:artist:1r4hJ1h58CWwUQe3MxPuau"
+      "entry_date": "2019-06-04",
+      "release_date": "2019-05-10",
+      "artist_uris": "spotify:artist:1WsYCXdezMjn0KoIrLvMmC|spotify:artist:1uNFoZAHBGtllmzznpCI3s"
     },
     {
-      "date": "2017-01-01",
-      "country": "ar",
+      "date": "2019-06-04",
+      "country": "ae",
       "rank": "3",
-      "uri": "spotify:track:3AEZUABDXNtecAOSC1qTfo",
-      "artist_names": "CNCO",
-      "track_name": "Reggaet\u00f3n Lento (Bailemos)",
-      "label": "Sony Music Latin",
+      "uri": "spotify:track:2Fxmhks0bxGSBdJ92vM42m",
+      "artist_names": "Billie Eilish",
+      "track_name": "bad guy",
+      "label": "Darkroom/Interscope Records",
       "peak_rank": "3",
       "previous_rank": "-1",
       "days_on_chart": "1",
-      "streams": "210943",
+      "streams": "3527",
       "consecutive_days": "1",
       "entry_status": "NEW_ENTRY",
-      "peak_date": "2017-01-01",
+      "peak_date": "2019-06-04",
       "entry_rank": "3",
-      "entry_date": "2017-01-01",
-      "release_date": "2016-08-26",
-      "artist_uris": "spotify:artist:0eecdvMrqBftK0M1VKhaF4"
+      "entry_date": "2019-06-04",
+      "release_date": "2019-03-29",
+      "artist_uris": "spotify:artist:6qqNVTkY8uBg9cP3Jd7DAH"
     },
     {
-      "date": "2017-01-01",
-      "country": "ar",
+      "date": "2019-06-04",
+      "country": "ae",
       "rank": "4",
-      "uri": "spotify:track:6rQSrBHf7HlZjtcMZ4S4bO",
-      "artist_names": "J Balvin|Pharrell Williams|BIA|Sky Rompiendo",
-      "track_name": "Safari",
-      "label": "UMLE - Latino",
+      "uri": "spotify:track:3KkXRkHbMCARz0aVfEt68P",
+      "artist_names": "Post Malone|Swae Lee",
+      "track_name": "Sunflower - Spider-Man: Into the Spider-Verse",
+      "label": "Universal Records",
       "peak_rank": "4",
       "previous_rank": "-1",
       "days_on_chart": "1",
-      "streams": "173865",
+      "streams": "2955",
       "consecutive_days": "1",
       "entry_status": "NEW_ENTRY",
-      "peak_date": "2017-01-01",
+      "peak_date": "2019-06-04",
       "entry_rank": "4",
-      "entry_date": "2017-01-01",
-      "release_date": "2016-06-24",
-      "artist_uris": "spotify:artist:1vyhD5VmyZ7KMfW5gqLgo5|spotify:artist:2RdwBSPQiwcmiDo9kixcl8|spotify:artist:6veh5zbFpm31XsPdjBgPER|spotify:artist:51XrH5fQP2oIQynuKxSWcW"
+      "entry_date": "2019-06-04",
+      "release_date": "2018-12-14",
+      "artist_uris": "spotify:artist:246dkjvS1zLTtiykXe5h60|spotify:artist:1zNqQNIdeOUZHb8zbZRFMX"
     },
     {
-      "date": "2017-01-01",
-      "country": "ar",
+      "date": "2019-06-04",
+      "country": "ae",
       "rank": "5",
-      "uri": "spotify:track:58IL315gMSTD37DOZPJ2hf",
-      "artist_names": "Daddy Yankee",
-      "track_name": "Shaky Shaky",
-      "label": "Craft Latino",
+      "uri": "spotify:track:53CJANUxooaqGOtdsBTh7O",
+      "artist_names": "Lil Nas X",
+      "track_name": "Old Town Road",
+      "label": "Columbia",
       "peak_rank": "5",
       "previous_rank": "-1",
       "days_on_chart": "1",
-      "streams": "153956",
+      "streams": "2619",
       "consecutive_days": "1",
       "entry_status": "NEW_ENTRY",
-      "peak_date": "2017-01-01",
+      "peak_date": "2019-06-04",
       "entry_rank": "5",
-      "entry_date": "2017-01-01",
-      "release_date": "2016-04-08",
-      "artist_uris": "spotify:artist:4VMYDCV2IEDYJArk749S6m"
+      "entry_date": "2019-06-04",
+      "release_date": "2019-06-21",
+      "artist_uris": "spotify:artist:7jVv8c5Fj3E9VhNjxT4snq"
     }
   ],
   "top_country_values": [
     [
       "ar",
-      727400
+      728600
     ],
     [
       "au",
-      727400
+      728600
     ],
     [
       "be",
-      727400
+      728600
     ],
     [
       "br",
-      727400
+      728600
     ],
     [
       "ca",
-      727400
+      728600
     ],
     [
       "ec",
-      727400
+      728600
     ],
     [
       "fi",
-      727400
+      728600
     ],
     [
       "fr",
-      727400
+      728600
     ],
     [
       "id",
-      727400
+      728600
     ],
     [
       "it",
-      727400
+      728600
     ],
     [
       "mx",
-      727400
+      728600
     ],
     [
       "my",
-      727400
+      728600
     ],
     [
       "nz",
-      727400
+      728600
     ],
     [
       "pe",
-      727400
+      728600
     ],
     [
       "ph",
-      727400
+      728600
     ]
   ],
-  "au_rows": 727400,
+  "au_rows": 728600,
   "au_date_min": "2017-01-01",
-  "au_date_max": "2026-12-16",
+  "au_date_max": "2026-12-22",
   "au_days_by_year": {
     "2017": 365,
     "2018": 365,
@@ -200,18 +200,18 @@
     "2023": 365,
     "2024": 366,
     "2025": 365,
-    "2026": 350
+    "2026": 356
   },
   "au_chart_values": {
-    "1": 6983,
-    "2": 5910,
-    "3": 5511,
-    "4": 5219,
-    "5": 4934,
-    "6": 4674,
-    "7": 4456,
-    "8": 4227,
-    "9": 4049,
-    "10": 3949
+    "1": 6986,
+    "2": 5913,
+    "3": 5515,
+    "4": 5224,
+    "5": 4940,
+    "6": 4679,
+    "7": 4460,
+    "8": 4230,
+    "9": 4051,
+    "10": 3950
   }
 }
